@@ -1,0 +1,48 @@
+% =============================================================================
+% Appendix: Cost Assumptions and Exclusions
+% Reader question this appendix must answer: "What exactly is and isn't included in the cost figures?"
+% Blueprint: see ../../planning/00_framework_review.md (Section 3, appendix table)
+% =============================================================================
+
+\section*{Appendix C --- Cost Assumptions and Exclusions}
+\addcontentsline{toc}{section}{Appendix C --- Cost Assumptions and Exclusions}
+\markright{Appendix C --- Cost Assumptions and Exclusions}
+
+Full basis behind the figures cited in \S14, drawn from the project's cost-assumptions
+configuration file.
+\proposedtag{} --- these are planning estimates, not quotations.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Assumption} & \ptheadtext{Detail} \\
+\midrule
+Currency conversion & Fixed at USD $\to$ INR = 96.0, as of 25 August 2026 --- a planning rate,
+not a live market rate; requires refresh before use in any real quotation \\
+Pilot cost basis & Sum of seven workstreams (integration \& data; clinical workflow
+adaptation; infrastructure setup; security \& access review; training \& change management;
+pilot monitoring \& reporting; project management), Rs.\ 28 lakh at the low end and
+Rs.\ 62 lakh at the high end \\
+Infrastructure cost basis & Cloud infrastructure only --- compute, storage, and managed
+database services sized to each deployment tier (\S14) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Explicitly excluded from every figure in \S14}
+\begin{ptlist}
+  \item Taxes and statutory levies
+  \item Clinical devices and hardware (monitors, tablets, bedside equipment)
+  \item EHR interface / connector licensing fees charged by third-party vendors
+  \item Data migration from legacy systems
+  \item Legal and contracting costs
+  \item 24$\times$7 production staffing and on-call operations
+\end{ptlist}
+
+\begin{safetybox}
+These figures are illustrative planning estimates drawn from the project team's own
+documented cost model. They aren't a quotation from any cloud provider, systems integrator, or
+vendor, and carry no commitment. Actual costs at a specific site will depend on that site's
+existing infrastructure, EHR vendor, and procurement terms, none of which have been assessed
+for any specific hospital.
+\end{safetybox}

@@ -1,0 +1,58 @@
+% =============================================================================
+% Section: Safety, Uncertainty, and Clinical Governance
+% Reader question this section must answer: "How do you keep this from being dangerous?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Safety, Uncertainty, and Clinical Governance}
+
+An algorithm that reorders a waiting room is only trustworthy if its failure modes were
+designed in from the start, not discovered later. PatientTriage.ai's product-level safety
+design rests on seven mechanisms, all of them already built and tested in the current
+prototype.
+
+\begin{xltabular}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Mechanism} & \ptheadtext{What it guarantees} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Hard safety floors & Rule-based escalation criteria (e.g.\ pediatric respiratory distress, or a
+high-risk symptom combined with missing vitals) are evaluated \emph{before} any contextual
+ranking, and set a ceiling the ranking step cannot move past. \\
+Escalation-biased thresholds & The urgency model's thresholds are explicitly tuned to
+over-triage under uncertainty --- the model treats a false negative as costlier than an
+unnecessary review, stated directly in the scoring code. \\
+Visible confidence & Every patient carries a High / Medium / Low confidence rating, computed
+by deducting for missing vitals, no prior record, ambiguous symptoms, missing pain score, or
+stale vitals --- shown as a data-quality signal, not a calibrated outcome probability. \\
+Missing-information surfacing & The specific missing or stale inputs behind a lower confidence
+rating are listed per patient, in the same view a clinician already uses. \\
+Continuous monitoring & An independent process flags \texttt{deteriorating},
+\texttt{critical\_escalation}, \texttt{stale\_information}, and \texttt{reassessment\_due}
+states using explicit vital-sign thresholds (e.g.\ oxygen saturation drop $\geq 3$, systolic
+BP drop $\geq 20$, heart rate rise $\geq 25$, respiratory rate rise $\geq 8$). \\
+Human override & Any clinician may override any recommendation; the system requires a written
+reason and warns explicitly if the override would move a critical patient down the queue. \\
+Fail-safe fallback & If the context-dependent model becomes unavailable, ranking falls back to
+the rule-based safety floor and the fixed urgency model alone --- the dashboard shows a
+visible limited-mode banner, and safety floors keep functioning unchanged. \\
+\end{xltabular}
+\noindent All seven mechanisms above are \demonstrated: implemented in code, exercised by the
+test suite, and, for the audit chain and fail-safe path, exercised independently during this
+document's own evidence review.
+
+\begin{safetybox}
+\textbf{Validation status.} PatientTriage.ai runs on synthetic patient scenarios in a
+prototype environment. It hasn't undergone clinical validation, hasn't been reviewed by a
+regulatory body, and isn't approved for use in patient care. Nothing in this section, or this
+document, should be read as a clinical safety or efficacy claim. It describes design choices
+made \emph{in anticipation of} the validation process described in \S11 and Appendix D.
+\end{safetybox}
+
+Every action that touches a patient's queue position, a ranking pass, an override, a status
+change, is written to a tamper-evident, hash-chained audit log, and the chain's integrity can
+be verified end to end on demand. \demonstrated This is product-level safety design; \S18
+covers the organizational governance layer built around it, including oversight, access
+control, and change management.

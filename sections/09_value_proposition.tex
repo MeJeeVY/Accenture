@@ -1,0 +1,56 @@
+% =============================================================================
+% Section: Value Proposition
+% Reader question this section must answer: "What's in it for me?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Value Proposition}
+
+Each stakeholder identified in \S8 has a different reason to care about PatientTriage.ai. None
+of the hypotheses below are stated as proven outcomes; \S11 turns each one into a measurable
+question for a future pilot.
+
+\begin{xltabular}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Stakeholder} & \ptheadtext{Value hypothesis} & \ptheadtext{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Nurse & Exceptions (deteriorating, overdue, low-confidence patients) surface first, instead of
+requiring a manual scan of a raw queue & \tovalidate \\
+Doctor & A visible recommendation with stated reasons and confidence, reviewable and
+overridable in one step, rather than an opaque score & \tovalidate \\
+ED director / CMIO & A department-wide, continuously current view of who is waiting and why,
+without adding a new system of record & \tovalidate \\
+Patient safety officer & A hard safety floor that cannot be reordered away, plus a
+tamper-evident audit trail of every override & \demonstrated (mechanism exists) /
+\tovalidate (safety benefit in practice) \\
+CFO / operations & Role-scoped access (pharmacy and blood bank see only their own readiness
+signal) reduces unnecessary system access without a separate integration for each department &
+\demonstrated (mechanism exists) / \tovalidate (operational value in practice) \\
+\end{xltabular}
+
+\subsection*{Positioning versus alternatives}
+A hospital evaluating PatientTriage.ai is realistically choosing between it and three existing
+options, each with a specific limitation this product is meant to address:
+
+\begin{ptlist}
+  \item \textbf{The EHR's built-in ED module} typically records a triage score but doesn't
+  continuously recompute priority as the room changes. It's a system of record, not a living
+  queue.
+  \item \textbf{A paper or whiteboard tracking board} is fast and familiar, but has no
+  automatic escalation logic and no audit trail of who changed what, when, or why.
+  \item \textbf{A static early-warning score} (a fixed physiological scoring system, for
+  example) improves on ad-hoc judgment but, like the initial triage score itself, doesn't
+  account for who else is currently waiting. It re-scores the patient, not the queue.
+\end{ptlist}
+\noindent PatientTriage.ai isn't trying to replace any of these outright. It's meant to work
+alongside them, adding the one thing none of them do on their own: keep the queue position
+current as the room changes, bounded by a safety floor no ranking step can cross.
+
+\begin{infobox}
+This is a design comparison based on how each alternative is typically used, not a
+benchmarked or independently verified comparison against any specific product or hospital's
+current tooling.
+\end{infobox}

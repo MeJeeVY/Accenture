@@ -1,14 +1,167 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+% =============================================================================
+% PatientTriage.ai — Detailed Business Proposal
+% Accenture Innovation Challenge 2026, Problem Track 2
+%
+% STATUS: Complete — all 18 core sections and 6 appendices drafted per the
+% framework in planning/00_framework_review.md. sections/_template_gallery.tex
+% is retained as a design-system reference only and is no longer \input here.
+% Do not hand-edit build artifacts (*.aux, *.log, ...) — Overleaf/latexmk owns them.
+% =============================================================================
 
-\title{Accenture}
-\author{Jeevan Sapkota da26m807}
-\date{August 2026}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{style/patienttriage-proposal}
+
+% hyperref loaded last, after the style package, per standard practice
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={PatientTriage.ai --- Detailed Business Proposal},
+  pdfauthor={Jeevan Sapkota},
+  pdfsubject={Accenture Innovation Challenge 2026 --- Problem Track 2}
+}
+\ptsetuphyperref
+\usepackage{xurl}  % allow long reference URLs (Appendix E) to break across lines
 
 \begin{document}
 
-\maketitle
+% =============================================================================
+% Cover page
+%
+% Visual hierarchy: PatientTriage.ai (the product being proposed) is the hero
+% brand — larger, upper half of the page, paired with its tagline. Etinimtsal
+% Hospital is the illustrative deployment customer — smaller, lower half,
+% clearly labeled as context rather than co-branding. Neither logo is altered.
+% =============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
 
-\section{Introduction}
+% ---- Zone 1: identity (event, document type, product hero, tagline, subtitle) ----
+\vspace*{1.1cm}
+{\footnotesize\bfseries\color{ptBlue}\MakeUppercase{Accenture Innovation Challenge 2026 \textbullet\ Problem Track 2}}\\[0.3em]
+{\tiny\color{ptMuted}\MakeUppercase{Detailed Business Proposal}}
+
+\vspace{1.6cm}
+\includegraphics[width=0.40\linewidth]{figures/patienttriage-logo.png}\\[0.7em]
+{\large\bfseries\itshape\color{ptBlue}``The score does not move. The queue does.''}\\[0.5em]
+{\normalsize\bfseries\color{ptMuted}Safety-first dynamic prioritization and emergency department coordination}
+
+\vfill
+{\color{ptTeal}\rule{0.9\linewidth}{1pt}}
+\vfill
+
+% ---- Zone 2: illustrative deployment customer ----
+{\footnotesize\color{ptMuted}\MakeUppercase{Prepared for an illustrative deployment at}}\\[0.55em]
+\includegraphics[width=0.28\linewidth]{figures/hospital-logo.png}\\[0.4em]
+{\small\color{ptMuted}Emergency Department}
+
+\vfill
+{\color{ptRule}\rule{0.9\linewidth}{0.6pt}}
+\vfill
+
+% ---- Zone 3: team ----
+{\footnotesize\color{ptMuted}\MakeUppercase{Team Etinimtsal}}\\[0.7em]
+\begin{tabular}{@{}>{\centering\arraybackslash}p{3.9cm}@{\hspace{1.2em}}>{\centering\arraybackslash}p{3.9cm}@{\hspace{1.2em}}>{\centering\arraybackslash}p{3.9cm}@{}}
+\textbf{\color{ptNavy}Bibek Sah} & \textbf{\color{ptNavy}Jeevan Sapkota} & \textbf{\color{ptNavy}Nitesh Shah} \\[3pt]
+{\small\color{ptMuted}Indian Institute of Technology (IIT) Madras} &
+{\small\color{ptMuted}Indian Institute of Technology (IIT) Madras} &
+{\small\color{ptMuted}Indian Institute of Technology (IIT) Madras} \\
+\end{tabular}
+
+\vfill
+{\color{ptRule}\rule{0.9\linewidth}{0.6pt}}
+\vfill
+
+% ---- Zone 4: date/version and evidence-status disclaimer ----
+{\small\color{ptMuted}August 2026 \textbullet\ Version 1.0}
+
+\vspace{0.7cm}
+{\footnotesize\bfseries\color{ptNavy}Synthetic-data prototype. Not clinically validated or approved for patient care.}\\[0.5em]
+{\footnotesize\color{ptMuted}Evidence status throughout this document distinguishes between}\\[0.35em]
+\demonstrated\ \proposedtag\ \tovalidate
+
+\vspace{0.6cm}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+% Front matter
+% =============================================================================
+\input{sections/00_executive_summary}
+
+% =============================================================================
+% Part I — Problem and Opportunity
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Part I --- Problem and Opportunity}}
+\proposalpart{Part I --- Problem and Opportunity}
+ \input{sections/01_ed_prioritization_challenge}
+ \input{sections/02_operational_gap}
+
+% =============================================================================
+% Part II — The Solution
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Part II --- The Solution}}
+\proposalpart{Part II --- The Solution}
+ \input{sections/03_introducing_patienttriage}
+ \input{sections/04_the_living_queue}
+ \input{sections/05_safety_uncertainty_governance}
+ \input{sections/06_product_workflow_design}
+
+% =============================================================================
+% Part III — Users, Customers, and Adoption
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Part III --- Users, Customers, and Adoption}}
+\proposalpart{Part III --- Users, Customers, and Adoption}
+ \input{sections/07_target_users_stakeholders}
+ \input{sections/08_adoption_deployment_strategy}
+
+% =============================================================================
+% Part IV — Business Case and Impact
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Part IV --- Business Case and Impact}}
+\proposalpart{Part IV --- Business Case and Impact}
+ \input{sections/09_value_proposition}
+ \input{sections/10_impact_success_measurement}
+ \input{sections/11_business_model_commercialization}
+
+% =============================================================================
+% Part V — Techno-Economic and Strategic Analysis
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Part V --- Techno-Economic and Strategic Analysis}}
+\proposalpart{Part V --- Techno-Economic and Strategic Analysis}
+ \input{sections/12_technical_scalability_feasibility}
+ \input{sections/13_techno_economic_analysis}
+ \input{sections/14_swot_strategic_position}
+
+% =============================================================================
+% Part VI — Execution
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Part VI --- Execution}}
+\proposalpart{Part VI --- Execution}
+ \input{sections/15_current_prototype_evidence}
+ \input{sections/16_phased_roadmap}
+
+% =============================================================================
+% Part VII — Risk and Governance
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Part VII --- Risk and Governance}}
+\proposalpart{Part VII --- Risk and Governance}
+ \input{sections/17_risks_governance_responsible_deployment}
+ \input{sections/18_conclusion}
+
+% =============================================================================
+% Appendices
+% =============================================================================
+\phantomsection\addcontentsline{toc}{section}{\protect\textbf{Appendices}}
+\proposalpart{Appendices}
+ \input{sections/appendices/a_prototype_architecture}
+ \input{sections/appendices/b_benchmark_methodology}
+ \input{sections/appendices/c_cost_assumptions}
+ \input{sections/appendices/d_regulatory_planning_assumptions}
+ \input{sections/appendices/e_references}
+ \input{sections/appendices/f_glossary}
 
 \end{document}

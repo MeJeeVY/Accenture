@@ -1,0 +1,75 @@
+% =============================================================================
+% Section: Current Prototype and Evidence
+% Reader question this section must answer: "What has actually been built, right now?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Current Prototype and Evidence}
+
+\begin{safetybox}
+\textbf{Validation status, stated in full.} PatientTriage.ai is a synthetic-data software
+prototype. It hasn't undergone clinical validation, hasn't been reviewed or approved by any
+regulatory body, and isn't approved for use in patient care. Every capability below is
+evidence of \emph{software quality and functional completeness}, not clinical safety or
+efficacy. This is the second and final full statement of this fact in this document; every
+other section uses the \demonstrated / \proposedtag / \tovalidate tags instead of restating
+it.
+\end{safetybox}
+
+\noindent
+\begin{minipage}[t]{0.31\linewidth}\statbox{159 tests}{96.19\% coverage}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\statbox{18 beds}{3 Resus + 9 Acute + 6 Obs}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}\statbox{20 / 60}{Normal / 3$\times$ surge patients}\end{minipage}
+\vspace{0.4em}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Y l@{}}
+\toprule
+\ptheaderrow \ptheadtext{Capability} & \ptheadtext{Status} \\
+\midrule
+Hard safety-floor rules, evaluated before any ranking & \demonstrated \\
+Fixed, inspectable urgency model (7 features) & \demonstrated \\
+Context-dependent (CDM) reordering within an acuity band & \demonstrated \\
+Visible confidence scoring with itemized missing-information reasons & \demonstrated \\
+Independent deterioration / staleness monitoring & \demonstrated \\
+18-bed projection with live bed-to-queue reassignment & \demonstrated \\
+Clinician override with mandatory reason and critical-demotion warning & \demonstrated \\
+Tamper-evident, hash-chained audit trail with live chain verification & \demonstrated \\
+Server-enforced, role-scoped access control (5 roles) & \demonstrated \\
+Minimum-necessary pharmacy / blood-bank readiness coordination & \demonstrated \\
+Fail-safe limited mode on model unavailability & \demonstrated \\
+Six-policy comparative evaluation harness & \demonstrated \\
+20 / 60 / 180-patient scalability benchmark & \demonstrated \\
+Business model, pricing, and named user research & \proposedtag; not yet built \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Scenario and dataset description}
+The prototype ships with two synthetic patient scenarios, hand-tagged for evaluation purposes
+only. Tags are never fed to the model; they're only used to check its output afterward.
+\demonstrated
+\begin{ptlist}
+  \item \textbf{Normal (20 patients):} 4 critical-tagged, 3 respiratory, 2 chest pain, 2
+  pediatric, 3 geriatric, and 3 zero-history cases, plus additional ambiguous, missing-vitals,
+  deteriorating, and unsafe-wait cases.
+  \item \textbf{3$\times$ surge (60 patients):} the same core cases plus 40 deterministic,
+  scripted surge arrivals --- a repeatable stress scenario, not a live arrival-rate model.
+\end{ptlist}
+
+\begin{infobox}
+\textbf{On the coverage number.} 96.19\% overall test coverage is a software-quality signal,
+not a clinical-correctness signal. Two files pull the total down from what would otherwise be
+a higher figure: a reporting script and a demo-runner script, covered at 0\% and 72\% respectively,
+both outside the ranking, safety, and audit logic itself.
+\end{infobox}
+
+\begin{figure}[H]
+\centering
+\imageplaceholder{Doctor Override tab, post-submission state, showing the override
+confirmation and the corresponding audit-chain entry retrieved and displayed in the same
+view.}
+\caption{Clinician override submission and the resulting audit-trail entry. Illustrates the
+end-to-end accountability loop --- an override with a written reason produces a retrievable
+audit record, not just a logged claim --- referenced in \S6.}
+\end{figure}

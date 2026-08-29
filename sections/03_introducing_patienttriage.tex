@@ -1,0 +1,48 @@
+% =============================================================================
+% Section: Introducing PatientTriage.ai
+% Reader question this section must answer: "What exactly is this, and what is it not?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Introducing PatientTriage.ai}
+
+PatientTriage.ai is a decision-support layer that sits on top of the emergency department's
+existing triage process. It doesn't replace clinical triage, doesn't make a diagnosis, and
+doesn't take the clinician out of the decision loop. What it does is keep every waiting
+patient's queue position current, recomputed as the room changes rather than fixed at
+arrival, while enforcing a hard, rule-based floor under how long any patient may safely wait,
+and showing exactly how confident it is in each recommendation.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{In scope} & \ptheadtext{Explicitly out of scope} \\
+\midrule
+Continuous re-ranking of the ED waiting queue as patients wait, deteriorate, or arrive &
+Diagnosis or treatment recommendation \\
+A hard safety floor on maximum safe wait per acuity level, evaluated before any ranking &
+Replacing clinical judgment --- the clinician remains the decision-maker \\
+Visible confidence and missing-information flags per patient &
+Full electronic health record (EHR) functionality, billing, or scheduling \\
+An 18-bed projection view, clinician override with mandatory reason, and a tamper-evident
+audit trail &
+Hospital resource-planning / ERP functions (staffing rosters, procurement, finance) \\
+Minimum-necessary readiness signals to pharmacy and blood bank &
+Direct medication dispensing or blood-product release systems \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{calloutbox}
+\textbf{The clinician-remains-decision-maker principle.} PatientTriage.ai recommends and
+explains. It never silently reorders a patient without a visible reason, and any clinician can
+override any recommendation, with a mandatory reason, at any time (\S6, \S7). \demonstrated
+\end{calloutbox}
+
+Two ideas carry the rest of this proposal. First, \textbf{the safety floor never moves}: a set
+of hard, rule-based escalation criteria is checked before any contextual ranking happens, so
+no amount of context-driven reordering can push a clinically unsafe wait further down the
+queue. Second, \textbf{everything within that floor is alive}: a patient's position inside
+their safe acuity band gets recomputed continuously as the waiting room itself changes. \S5
+explains this mechanism in full, \S6 covers the safety design around it, and \S7 walks through
+what each of the five clinical and operational roles actually sees and does with it.

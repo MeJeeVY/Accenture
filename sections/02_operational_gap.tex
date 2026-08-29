@@ -1,0 +1,39 @@
+% =============================================================================
+% Section: The Operational Gap: Why Static Triage Alone Is Not Enough
+% Reader question this section must answer: "Why doesn't the current process already handle this?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{The Operational Gap: Why Static Triage Alone Is Not Enough}
+
+Standard triage protocols assign an acuity level at arrival, based on whatever information is
+available at that instant. In practice, that single assessment is often treated as the
+patient's priority for the rest of their wait. Re-triage does happen, but usually on a fixed
+schedule, or only when a nurse notices a change, not continuously and not in a way that
+reflects what else is going on in the room.
+
+The gap isn't that the initial assessment is wrong. It's that the assessment is a snapshot,
+and the waiting room isn't. Four things change after the initial score is assigned, and a
+static process has no built-in way to react to any of them:
+
+\begin{ptlist}
+  \item \textbf{The patient's own condition changes.} Vital signs drift, pain escalates, or a
+  patient quietly deteriorates while waiting, with no automatic trigger to bring them back to
+  attention.
+  \item \textbf{New arrivals change who is relatively most at risk.} A patient who was the
+  most urgent case in the room ten minutes ago may not be anymore once someone in worse
+  condition arrives, but a fixed score for the first patient won't reflect that.
+  \item \textbf{Time itself is a risk factor.} The safety margin for waiting isn't the same at
+  minute five as it is at minute fifty, yet a one-time score has no way to encode how its own
+  reliability decays.
+  \item \textbf{Information quality changes.} Vitals go stale, or a symptom first reported as
+  ambiguous becomes clearer, and a static score has no mechanism to flag that its own inputs
+  are now out of date.
+  \end{ptlist}
+
+The result is a gap between what the initial score represents (a judgment made with whatever
+information was available at one instant) and what the department actually needs (a judgment
+that stays current for as long as the patient waits). Closing that gap without throwing away
+the parts of triage that already work, a clear, inspectable acuity judgment and a hard floor
+under how long any patient can safely wait, is the specific problem PatientTriage.ai is built
+to address, introduced in \S4.

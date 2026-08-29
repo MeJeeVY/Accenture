@@ -1,0 +1,46 @@
+% =============================================================================
+% Section: Business Model and Commercialization Strategy
+% Reader question this section must answer: "How does this become a real, funded product?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Business Model and Commercialization Strategy}
+
+No pricing, contract, or revenue model exists in the current prototype. This entire section is
+a proposed commercial logic, not a description of anything already sold or committed.
+\proposedtag
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Element} & \ptheadtext{Proposed approach} \\
+\midrule
+Pricing logic & A tiered software subscription scaled to department size (e.g.\ configured ED
+bed count), rather than a flat per-hospital fee --- so the price scales with the same capacity
+metric the product itself models \\
+Target buyer & The buyer personas identified in \S8 (ED director / CMIO, digital-transformation
+lead, procurement), not the end users directly \\
+Sales motion & Pilot $\rightarrow$ shadow-mode evaluation $\rightarrow$ paid assisted-mode
+deployment, mirroring the adoption phases in \S9 so the commercial relationship never runs
+ahead of clinical trust \\
+Delivery model & Software-as-a-service, deployed per site, with the cost basis detailed in
+\S14 and Appendix C \\
+Expansion path & A second and third site follow only after a formally reviewed pilot outcome
+at the first site --- expansion is evidence-gated, not assumed \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{infobox}
+\textbf{Why price by department capacity, not by seat.} The product's own architecture already
+models the department as a fixed number of beds across acuity zones (\S7). Tying price to that
+same unit keeps the commercial model legible to the same buyer persona evaluating clinical and
+operational fit, instead of introducing a separate per-user metric the department would need
+to track on its own.
+\end{infobox}
+
+This section deliberately contains no dollar figures, revenue projections, or customer
+commitments. None exist yet, and stating any now would misrepresent an early-stage prototype
+as a funded, contracted product. \S14 (Techno-Economic Analysis) covers the \emph{cost} of
+building and running a pilot separately, which is a different question from the pricing and
+revenue logic above.

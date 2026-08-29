@@ -1,0 +1,76 @@
+% =============================================================================
+% Section: Technical Scalability and Deployment Feasibility
+% Reader question this section must answer: "Can this actually run in a real ED?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Technical Scalability and Deployment Feasibility}
+
+The ranking algorithm at the core of PatientTriage.ai, the safety-floor evaluation and CDM
+reordering described in \S5, was benchmarked in-process at three synthetic waiting-room sizes:
+20, 60, and 180 patients (10$\times$ the normal scenario), 12 repetitions each. \demonstrated
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[yscale=0.7]
+  \draw[ptRule, thin] (0,1) -- (9,1); \node[left, font=\scriptsize\color{ptMuted}] at (0,1) {1};
+  \draw[ptRule, thin] (0,2) -- (9,2); \node[left, font=\scriptsize\color{ptMuted}] at (0,2) {2};
+  \draw[ptRule, thin] (0,3) -- (9,3); \node[left, font=\scriptsize\color{ptMuted}] at (0,3) {3};
+  \draw[ptRule, thin] (0,4) -- (9,4); \node[left, font=\scriptsize\color{ptMuted}] at (0,4) {4};
+  \draw[ptRule, thin] (0,5) -- (9,5); \node[left, font=\scriptsize\color{ptMuted}] at (0,5) {5};
+  \draw[->, ptMuted] (0,0) -- (0,6.1) node[above, font=\scriptsize\color{ptMuted}] {ms};
+  \draw[ptMuted] (0,0) -- (9,0);
+
+  \filldraw[ptBlue] (0.7,0) rectangle (1.25,0.711);
+  \filldraw[ptCyan] (1.3,0) rectangle (1.85,1.036);
+  \node[below, font=\scriptsize\bfseries\color{ptNavy}] at (1.275,-0.15) {20 patients};
+
+  \filldraw[ptBlue] (4.0,0) rectangle (4.55,1.580);
+  \filldraw[ptCyan] (4.6,0) rectangle (5.15,1.803);
+  \node[below, font=\scriptsize\bfseries\color{ptNavy}] at (4.575,-0.15) {60 patients};
+
+  \filldraw[ptBlue] (7.3,0) rectangle (7.85,4.745);
+  \filldraw[ptCyan] (7.9,0) rectangle (8.45,5.394);
+  \node[below, font=\scriptsize\bfseries\color{ptNavy}] at (7.875,-0.15) {180 patients};
+
+  \node[right, font=\scriptsize\color{ptBlue}] at (9.1,4.6) {\textcolor{ptBlue}{\rule{6pt}{6pt}}\ mean};
+  \node[right, font=\scriptsize\color{ptCyan}] at (9.1,4.1) {\textcolor{ptCyan}{\rule{6pt}{6pt}}\ P95};
+\end{tikzpicture}
+\caption{Ranking-only latency (mean and P95, milliseconds) at 20, 60, and 180 synthetic
+patients, 12 repetitions per size. Data: \texttt{reports/scalability\_benchmark.json}. Excludes
+network, persistence, authentication, and concurrency --- see Appendix B for full methodology.}
+\end{figure}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l c c@{}}
+\toprule
+\ptheaderrow \ptheadtext{Patients} & \ptheadtext{Mean latency} & \ptheadtext{P95 latency} \\
+\midrule
+20 (normal scenario) & 0.711 ms & 1.036 ms \\
+60 (3$\times$ surge scenario) & 1.580 ms & 1.803 ms \\
+180 (10$\times$ normal, stress) & 4.745 ms & 5.394 ms \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Latency grows sub-linearly as patient count rises 9$\times$ (20 $\to$ 180), staying under 6 ms
+even at the stress-test size. \demonstrated That's evidence the ranking computation itself
+isn't the bottleneck a real deployment would need to solve first, but it's deliberately narrow
+evidence, not an end-to-end system claim.
+
+\begin{infobox}
+\textbf{What this benchmark does not measure.} These numbers come from an in-process,
+ranking-only microbenchmark. They exclude network latency, database/persistence time,
+authentication, and concurrent multi-user load, all of which a production deployment would
+add. They shouldn't be read or quoted as an API response time or a system-level service level
+agreement (SLA). Production-scale, end-to-end latency is still \tovalidate.
+\end{infobox}
+
+\subsection*{From prototype to production: what scaling actually requires}
+Getting to a real multi-hospital deployment is a proposed infrastructure path, not yet built:
+a persistent multi-tenant data store in place of the current in-process demo setup, a
+production authentication provider in place of the demo role header, horizontal scaling of the
+ranking service behind a load balancer, and the observability (logging, alerting, uptime
+monitoring) a clinical-adjacent system needs. \proposedtag None of this is exotic
+infrastructure. It's the standard path from a working algorithm to a production service, and
+the cost basis for a shadow pilot's minimal version of it is estimated in \S14.

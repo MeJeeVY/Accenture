@@ -1,0 +1,69 @@
+% =============================================================================
+% Section: Key Risks, Governance, and Responsible Deployment
+% Reader question this section must answer: "What could go wrong, and what stops it?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Key Risks, Governance, and Responsible Deployment}
+
+\subsection*{Risk register}
+Every risk below comes with a named mitigation. None is left unanswered.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Y c c Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Risk} & \ptheadtext{Likelihood} & \ptheadtext{Impact} & \ptheadtext{Mitigation} \\
+\midrule
+Clinical safety incident (missed or delayed escalation) & \severitylow & \severityhigh &
+Hard safety floors evaluated before any ranking, and evaluated independently of the
+context-dependent model (\S6); shadow-mode-first rollout before any recommendation is acted on
+(\S9) \\
+Algorithmic bias in the urgency or CDM model & \severitymedium & \severityhigh &
+Fixed, inspectable model coefficients (not a black box); explicit escalation bias under
+uncertainty; pilot evidence collection specifically designed to surface disparate outcomes
+before wider rollout (\S11) \\
+Automation complacency (clinicians over-trusting the recommendation) & \severitymedium &
+\severityhigh & Mandatory override reason, visible confidence and missing-information flags,
+and audit review of override patterns as part of pilot governance (\S6, \S9) \\
+Integration failure with site EHR / existing systems & \severitymedium & \severitymedium &
+Explicit non-ERP, non-EHR scope boundary (\S4); integration scoped and costed per site before
+commitment (\S14) \\
+Low clinical adoption / trust & \severitymedium & \severitymedium & Staged, reversible rollout
+(shadow $\to$ assisted $\to$ embedded) with a named clinical champion and nursing lead (\S9) \\
+Regulatory non-compliance or delay & \severitymedium & \severityhigh & Regulatory posture
+explicitly framed as planning-only, not a compliance claim, with a named primary jurisdiction
+and portability path (Appendix D); no deployment claim precedes a completed regulatory review
+\\
+Data privacy / unauthorized access & \severitylow & \severityhigh & Server-enforced,
+role-scoped access control (5 roles), minimum-necessary data exposure per role, tamper-evident
+audit trail of every access-relevant action (\S6, \S7) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Organizational governance}
+Product-level safety design is covered in \S6; this subsection is about the organizational
+controls built around it.
+\begin{ptlist}
+  \item \textbf{Human-in-the-loop by design.} No recommendation is acted on without a
+  clinician; every override is reasoned and logged (\S6). \demonstrated
+  \item \textbf{Role-based access control.} A server-enforced permission matrix, not just a
+  client-side convenience. Verified live during this document's evidence review: nurse denied
+  discharge access, doctor denied administration-only evaluation data. \demonstrated
+  \item \textbf{Tamper-evident audit chain.} Every ranking pass, override, discharge, and
+  acknowledgement is hash-chained and independently verifiable end to end. \demonstrated
+  \item \textbf{Model change control.} \proposedtag\ Any change to the urgency-model
+  coefficients or CDM parameters in a live deployment would go through a documented review and
+  re-validation step before release. This isn't yet formalized as a written process.
+  \item \textbf{Incident review.} \proposedtag\ A pilot would need a defined process for
+  reviewing any safety-floor near-miss or override-related incident, feeding back into model
+  and threshold review.
+\end{ptlist}
+
+\subsection*{Regulatory jurisdiction stance}
+This proposal treats the \textbf{HIPAA Security Rule} (U.S. Department of Health and Human
+Services, n.d.) and \textbf{FDA Clinical Decision Support guidance} (U.S. Food and Drug
+Administration, n.d.) as the primary regulatory frame, with UK and EU frameworks noted as a
+future portability path rather than a parallel primary claim. See Appendix D for the full
+mapping and its explicit limitations --- it is a planning assumption, not a compliance
+determination.

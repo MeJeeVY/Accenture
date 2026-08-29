@@ -1,0 +1,75 @@
+% =============================================================================
+% Appendix: Prototype Architecture
+% Reader question this appendix must answer: "How is this actually built?"
+% Blueprint: see ../../planning/00_framework_review.md (Section 3, appendix table)
+% =============================================================================
+
+\section*{Appendix A --- Prototype Architecture}
+\addcontentsline{toc}{section}{Appendix A --- Prototype Architecture}
+\markright{Appendix A --- Prototype Architecture}
+
+This appendix gives the component-level detail behind the workflow already described in
+\S5--\S7. It's here for a technical reviewer and isn't required to understand the proposal's
+business case. All components below are \demonstrated: implemented in code and exercised by
+the test suite.
+
+\subsection*{Component map}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Layer} & \ptheadtext{Components} \\
+\midrule
+Feature extraction & Seven-feature vector per patient: physiology risk, symptom risk, pain,
+waiting, deterioration, uncertainty, vulnerability \\
+Safety rules & Hard, rule-based escalation floors, evaluated before any ranking; independent
+of the CDM \\
+Urgency model & Fixed linear model (intercept + seven coefficients) mapping features to an
+acuity band \\
+CDM (ranking) & Context-dependent utility model; reorders patients within their acuity band
+using every other currently-waiting patient's features \\
+Confidence assessment & Independent data-quality scoring; deducts for missing/stale/ambiguous
+inputs \\
+Monitoring & Independent per-patient state machine (\texttt{stable}, \texttt{reassessment\_due},
+\texttt{deteriorating}, \texttt{critical\_escalation}, \texttt{stale\_information},
+\texttt{manual\_review}) \\
+Ranking service & Orchestrates safety floor $\to$ CDM $\to$ hysteresis $\to$ active overrides,
+in that order \\
+Bed board & Read-model projection of the ranked queue onto the 18-bed configuration; does not
+own bed state \\
+Coordination & Minimum-necessary pharmacy / blood-bank readiness task generation \\
+Access control & Server-enforced permission matrix, keyed to the authenticated role, checked
+on every endpoint \\
+Audit storage & SQLite-backed, hash-chained event log with whole-chain verification \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Data flow}
+\begin{center}
+\begin{tikzpicture}[
+  archnode/.style={draw=ptRule, fill=ptSurface, rounded corners=2pt, text width=3.3cm, align=center, font=\scriptsize, minimum height=1.05cm},
+  ->, thick, ptBlue
+]
+  \node[archnode] (a) at (0,2.4) {Synthetic patient record};
+  \node[archnode] (b) at (4.1,2.4) {Feature extraction (7 features)};
+  \node[archnode] (c) at (8.2,2.4) {Safety rules (hard floor)};
+  \node[archnode] (d) at (12.3,2.4) {CDM ranking (context-dependent)};
+  \node[archnode] (e) at (0,0) {Confidence + monitoring (independent)};
+  \node[archnode] (f) at (4.1,0) {Queue snapshot};
+  \node[archnode] (g) at (8.2,0) {Nurse / doctor views, bed board, override};
+  \node[archnode] (h) at (12.3,0) {Audit chain (every mutation)};
+  \draw (a) -- (b) -- (c) -- (d);
+  \draw (d) -- (e);
+  \draw (e) -- (f) -- (g) -- (h);
+\end{tikzpicture}
+\end{center}
+\noindent Conceptual pipeline diagram of the flow implemented across the codebase's
+\texttt{models}, \texttt{rules}, \texttt{services}, and \texttt{storage} modules; not a
+product screenshot. Bed board, coordination tasks, and the evaluation harness all read from
+this same queue snapshot, so there's no parallel state to reconcile.
+
+\subsection*{Where RBAC is enforced}
+Every endpoint checks the caller's role against the permission matrix before executing, not
+just as a UI-level convenience. This was verified live during this document's evidence
+review: a nurse role received an explicit denial on a discharge action, and a doctor role
+received an explicit denial on an administration-only evaluation endpoint. \demonstrated

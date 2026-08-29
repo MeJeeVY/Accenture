@@ -1,0 +1,58 @@
+% =============================================================================
+% Section: Techno-Economic Analysis
+% Reader question this section must answer: "What would this cost to run and pilot?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Techno-Economic Analysis}
+
+The figures below are illustrative planning assumptions, drawn from the project's own
+documented cost model (\texttt{configs/cost\_assumptions.json}). They're not vendor quotations
+or committed pricing. \proposedtag
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Deployment tier} & \ptheadtext{Estimated monthly infrastructure cost} \\
+\midrule
+Shadow-mode pilot (single site, read-only) & \$180 -- \$650 / month \\
+Production, high-availability (single site, live) & \$900 -- \$2{,}800 / month \\
+Regional, 10-hospital deployment & \$4{,}000 -- \$15{,}000 / month \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y c@{}}
+\toprule
+\ptheaderrow \ptheadtext{Workstream} & \ptheadtext{Scope} & \ptheadtext{Range (Rs.\ lakh)} \\
+\midrule
+Integration \& data & Site-specific data connections and configuration & 5 -- 12 \\
+Clinical workflow adaptation & Aligning dashboards to site-specific triage workflow & 3 -- 6 \\
+Infrastructure setup & Production environment, HA configuration & 8 -- 16 \\
+Security \& access review & RBAC configuration, access audit & 4 -- 10 \\
+Training \& change management & Nursing/clinical staff onboarding (\S9) & 4 -- 8 \\
+Pilot monitoring \& reporting & Shadow/assisted-mode evidence collection (\S11) & 2 -- 5 \\
+Project management & Coordination across the above & 2 -- 5 \\
+\midrule
+\textbf{12-week pilot, total} & & \textbf{28 -- 62} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Figures shown in Indian rupees at a fixed illustrative USD$\to$INR rate of 96.0 as of
+25 August 2026 --- a planning conversion, not a live rate, and due for refresh before any real
+quotation.
+
+\subsection*{What is included and excluded}
+The ranges above cover infrastructure, integration, workflow adaptation, security review,
+training, and pilot monitoring. They explicitly \textbf{exclude} taxes, clinical devices and
+hardware, EHR interface / connector licensing fees charged by third-party vendors, data
+migration from legacy systems, legal and contracting costs, and 24$\times$7 production
+staffing. See Appendix C for the complete assumption list.
+
+\begin{safetybox}
+Every figure in this section is a planning estimate drawn from the project's own documented
+assumptions, not a quotation from any vendor, cloud provider, or systems integrator, and not a
+committed project cost. Actual costs at a specific site will depend on that site's existing
+infrastructure, EHR vendor, and procurement terms.
+\end{safetybox}

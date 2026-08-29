@@ -1,0 +1,51 @@
+% =============================================================================
+% Appendix: Regulatory Planning Assumptions
+% Reader question this appendix must answer: "What regulatory frame is this proposal planning against?"
+% Blueprint: see ../../planning/00_framework_review.md (Section 3, appendix table)
+% =============================================================================
+
+\section*{Appendix D --- Regulatory Planning Assumptions}
+\addcontentsline{toc}{section}{Appendix D --- Regulatory Planning Assumptions}
+\markright{Appendix D --- Regulatory Planning Assumptions}
+
+\begin{safetybox}
+Nothing in this appendix is a compliance determination, legal opinion, or claim of regulatory
+approval. It states the jurisdictional frame this proposal plans against, and the specific
+limits of that planning. \proposedtag
+\end{safetybox}
+
+\subsection*{Jurisdictional planning assumptions}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Jurisdiction} & \ptheadtext{Role in this proposal} \\
+\midrule
+United States (primary) & HIPAA Security Rule (U.S. Department of Health and Human Services,
+n.d.) as the primary data-protection frame; FDA Clinical Decision Support Software guidance
+(U.S. Food and Drug Administration, n.d.) as the primary frame for the product's CDS-adjacent
+function \\
+United Kingdom (portability path) & MHRA software/AI-as-a-medical-device guidance (Medicines
+and Healthcare products Regulatory Agency, n.d.) and ICO special-category data guidance
+(Information Commissioner's Office, n.d.), noted as a future portability consideration, not a
+parallel primary claim \\
+European Union (portability path) & MDCG software qualification/classification guidance
+(Medical Device Coordination Group, 2025) and the EU AI Act framework (European Commission,
+n.d.), noted as a future portability consideration \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent See Appendix E for the specific sources behind each row.
+
+\subsection*{Explicit limitations}
+\begin{ptlist}
+  \item \textbf{Synthetic-data limitation.} Every capability described in this document was
+  built and tested against synthetic patient data. No real patient data has been used, and no
+  data-protection claim is made about handling real patient records in production.
+  \item \textbf{Clinical validation requirement.} Nothing in this document is, or replaces,
+  the clinical validation, safety review, or regulatory clearance process a real deployment
+  would require. That process hasn't begun.
+  \item \textbf{Shadow-mode deployment approach.} The adoption strategy in \S9 is deliberately
+  shaped to keep the tool in a non-decision-making, logged-only role until a formal review
+  process, including the regulatory posture appropriate to the deployment jurisdiction, has
+  taken place.
+\end{ptlist}

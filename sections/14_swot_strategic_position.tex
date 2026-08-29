@@ -1,0 +1,57 @@
+% =============================================================================
+% Section: SWOT Analysis and Strategic Position
+% Reader question this section must answer: "What's the honest strategic picture?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{SWOT Analysis and Strategic Position}
+
+This synthesis introduces no new facts. Every point below traces back to evidence already
+established in \S4--\S14.
+
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=8pt, raster row skip=8pt]
+\begin{swotquadrant}{ptTeal}{Strengths}
+\begin{ptlist}
+  \item A tested, working prototype (159 tests, 96.19\% coverage) with a real two-tier safety
+  architecture, not a slide-deck concept (\S16)
+  \item A tamper-evident, independently verifiable audit chain and server-enforced RBAC,
+  already built (\S6, \S7)
+  \item A fail-safe fallback path when the context-dependent model is unavailable (\S6)
+  \item Sub-6 ms ranking latency at 10$\times$ normal load, evidence the core computation
+  scales (\S13)
+\end{ptlist}
+\end{swotquadrant}
+\begin{swotquadrant}{ptAmber}{Weaknesses}
+\begin{ptlist}
+  \item No clinical validation or real-world outcome data yet exists (\S11)
+  \item No named user research or persona validation backs the stakeholder model (\S8)
+  \item Business model, pricing, and a written risk register do not yet exist as artifacts
+  (\S12, \S18)
+  \item On the current synthetic benchmark, PatientTriage.ai ties plain acuity-priority
+  ordering on the safety-weighted-delay metric --- differentiation is not yet demonstrated on
+  that specific measure (\S11)
+\end{ptlist}
+\end{swotquadrant}
+\begin{swotquadrant}{ptBlue}{Opportunities}
+\begin{ptlist}
+  \item A staged, shadow-mode-first adoption path that lets a hospital evaluate the tool
+  without disrupting existing triage (\S9)
+  \item Minimum-necessary, role-scoped access as a differentiator against broader EHR modules
+  and paper-based tracking (\S10)
+  \item A regional multi-hospital deployment model with a documented cost tier already
+  outlined (\S14)
+\end{ptlist}
+\end{swotquadrant}
+\begin{swotquadrant}{ptRed}{Threats}
+\begin{ptlist}
+  \item Regulatory and clinical-validation requirements are substantial and not yet begun
+  (Appendix D)
+  \item Clinician trust and appropriate override behavior are unproven outside a synthetic
+  environment (\S11)
+  \item Integration effort at a real site (EHR connectors, legacy data) is a known cost
+  variable, not yet scoped per site (\S14)
+  \item Automation complacency --- clinicians over-trusting a visible recommendation --- is a
+  named risk the design must keep guarding against (\S18)
+\end{ptlist}
+\end{swotquadrant}
+\end{tcbraster}

@@ -1,0 +1,60 @@
+% =============================================================================
+% Section: Impact Hypotheses and Success Measurement Framework
+% Reader question this section must answer: "How would we know if it actually works?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Impact Hypotheses and Success Measurement Framework}
+
+None of the hypotheses in \S10 can be claimed as fact from a synthetic-data prototype. This
+section turns them into questions a shadow-mode pilot (\S9) is designed to answer, each with a
+proposed metric, the baseline it would need, and how it would be measured.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Hypothesis} & \ptheadtext{Metric} & \ptheadtext{Baseline needed / how measured} \\
+\midrule
+Exceptions reach a clinician faster than manual scanning of a raw queue &
+Time from a deterioration event to first clinician review &
+Requires the site's current time-to-review baseline; measured by comparing shadow-mode
+recommendation timestamps to actual review timestamps \\
+Clinically unsafe waits are reduced &
+Count of patients exceeding their acuity level's maximum safe wait &
+Requires the site's current overdue-wait count; measured against the same threshold the
+safety floor already uses internally \\
+Clinicians trust and use the override appropriately, not automatically &
+Override rate, and rate of overrides that reverse a system recommendation on a critical
+patient &
+No baseline exists (no comparable system in use today at a candidate site); measured directly
+from the audit trail during the pilot \\
+Low-confidence / missing-information flags reduce avoidable review delay &
+Time-to-first-vitals-recheck for flagged vs.\ unflagged patients &
+Requires a site-specific baseline; measured by comparing flagged and unflagged patient cohorts
+within the same shadow-mode period \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Every row above is \tovalidate. No hypothesis in this table has been tested against
+real patients, and none should be read as an established result.
+
+\begin{safetybox}
+\textbf{What this document does not claim.} PatientTriage.ai has not been shown to reduce
+mortality, wait time, or cost in a real emergency department. It isn't clinically validated,
+regulator-approved, or compliant with any specific regulatory framework. Its confidence score
+is a data-quality heuristic, not a calibrated clinical risk probability. See \S16 for the
+evidence that does exist today, and where the line falls between that and the hypotheses in
+this section.
+\end{safetybox}
+
+\subsection*{An honest baseline: comparative evaluation on synthetic data}
+The one comparative result available today comes from the prototype's own six-policy
+evaluation harness (\S13, Appendix B), run on the checked-in synthetic scenarios, not real
+patients. On that specific benchmark, PatientTriage.ai's safety-weighted delay and starvation
+count come out numerically identical to a plain acuity-priority ordering in the current seeded
+scenario data. The context-dependent reordering doesn't change this particular aggregate
+metric under these conditions. \demonstrated We're stating this deliberately rather than
+leaving it out: on current evidence, PatientTriage.ai's real differentiation is in confidence
+and missing-information visibility and dynamic context-sensitivity (\S5, \S6), not a
+demonstrated improvement on this specific delay metric. A pilot (\S9) is the only way to find
+out whether that differentiation actually translates into the hypotheses above.

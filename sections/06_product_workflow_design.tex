@@ -1,0 +1,74 @@
+% =============================================================================
+% Section: Product and Workflow Design
+% Reader question this section must answer: "What does a shift with this tool look like?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Product and Workflow Design}
+
+PatientTriage.ai is used through five role-specific dashboards, each enforced server-side by a
+permission matrix keyed to the signed-in role. A nurse can't discharge a patient, a doctor
+can't see pharmacy's internal queue, and a permission check returns an explicit denial (HTTP
+403) rather than just hiding a button. \demonstrated
+
+\begin{xltabular}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Role} & \ptheadtext{Dashboards} & \ptheadtext{Sees} & \ptheadtext{Does} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Nurse & Attention/Queue, Bed-wise, Patient-wise & Full queue, patient detail, bed board &
+Simulate deterioration; queue re-ranks in response \\
+Doctor & All nurse views + Override, Readiness, Audit & Everything a nurse sees, plus the
+audit trail and read-only pharmacy/blood-bank readiness & Discharge; override a recommended
+position (mandatory written reason); acknowledge readiness \\
+Pharmacy & Single readiness view & Only its own medication-readiness signals for the current
+queue --- no patient list, no full queue & Acknowledge a readiness task \\
+Blood bank & Single readiness view & Only transfusion-readiness signals (triggered by severe
+bleeding, shock signal, or critical trauma tag) --- no patient list & Acknowledge a readiness
+task \\
+Administration & Infrastructure, Capacity, Policy evaluation, Audit + scenario control &
+De-identified capacity/staffing, occupancy, the 6-policy evaluation comparison, and the audit
+trail --- no clinical patient detail & Load the normal or 3$\times$ surge synthetic scenario \\
+\end{xltabular}
+
+\begin{figure}[H]
+\centering
+\imageplaceholder{Nurse-facing Attention/Queue tab, normal-scenario screen capture, showing
+the exceptions panel (deteriorating, overdue, and low-confidence patients) surfaced above the
+general queue list.}
+\caption{The nurse Attention/Queue view under the normal (20-patient) synthetic scenario.
+Illustrates the attention-first ordering described below --- exceptions requiring review are
+surfaced ahead of the raw queue, rather than requiring a manual scan.}
+\end{figure}
+
+\subsection*{A queue-to-bed walkthrough}
+The same underlying queue snapshot drives every view a nurse or doctor sees, so nothing gets
+computed twice. A patient's rank, state, and confidence are produced once by the ranking
+service and then read by the queue list, the 18-bed board, and the patient detail view alike.
+\begin{ptenum}
+  \item A nurse opens the \textbf{Attention/Queue} tab and sees exceptions first: deteriorating,
+  overdue, or low-confidence patients surfaced above the general queue, not a raw,
+  undifferentiated list.
+  \item Switching to the \textbf{Bed-wise view}, the same patients are projected onto an
+  18-bed layout (3 resuscitation, 9 acute care, 6 observation), each bed showing zone, status,
+  acuity, wait, and monitoring state.
+  \item A doctor reviewing the \textbf{Override tab} sees the current system-recommended
+  position and its top reasons before deciding whether to accept it or override it with a
+  written justification. On submission, the system pulls back the real audit event it just
+  wrote and displays it.
+  \item Discharging a patient frees the corresponding bed, and the projection automatically
+  reassigns the next waiting patient into the open slot on the next refresh. The queue visibly
+  moves in response to a capacity change, not just a score change.
+\end{ptenum}
+\noindent Each step above is \demonstrated: exercised live against the running prototype
+during this proposal's evidence review, including the discharge-then-reassignment and
+override-then-audit-retrieval behaviors.
+
+\begin{infobox}
+\textbf{Minimum-necessary access as a design choice, not an afterthought.} Pharmacy and blood
+bank never see a patient list or queue position, only the readiness signal relevant to their
+own task. That scoping is itself part of the product's value proposition (\S10), not just an
+access-control detail.
+\end{infobox}

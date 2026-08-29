@@ -1,0 +1,61 @@
+% =============================================================================
+% Section: Executive Summary
+% Reader question this section must answer: "Should I keep reading?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Executive Summary}
+
+Emergency departments triage every patient once, at arrival, and let that single score stand
+for however long the patient waits. But waiting rooms don't hold still. Patients deteriorate,
+new arrivals change who's most at risk right now, and vitals go stale, and a static score has
+no way to reflect any of that. \textbf{PatientTriage.ai} is a clinical decision-support layer
+that keeps every patient's priority current for as long as they wait, without ever letting an
+algorithm downgrade a clinically unsafe wait. The idea behind it is captured in its tagline:
+\textbf{``the score does not move, the queue does.''} A hard, rule-based safety floor caps how
+long any patient can safely wait. Within that limit, a context-aware model keeps reordering
+the queue as the room itself changes. The clinician stays the decision-maker throughout: the
+system recommends and explains, and every override gets logged.
+
+\subsection*{How to read the evidence tags in this document}
+Every benefit, capability, or outcome claim in this proposal carries one of three tags, used
+consistently from here on:
+\demonstrated\ built and verifiable in the current working prototype (code, tests, or a live
+run this document's evidence was drawn from) \textbar\
+\proposedtag\ a planned future product, deployment, or commercialization decision, not yet
+built \textbar\
+\tovalidate\ a clinical, operational, safety, or economic outcome that requires real-world
+validation before it can be claimed as true.
+\textbf{PatientTriage.ai is a synthetic-data prototype. It has not been clinically validated,
+is not approved for patient care, and this document makes no claim otherwise.}
+
+\subsection*{PatientTriage.ai at a glance}
+\noindent
+\begin{minipage}[t]{0.235\linewidth}\statbox{159 / 96.19\%}{Tests / coverage}\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\statbox{18 beds, 5 roles}{Configured ED, role dashboards}\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\statbox{20 $\rightarrow$ 60}{Patients, normal vs.\ 3$\times$ surge}\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\statbox{5.4 ms}{P95 ranking latency at 180 patients}\end{minipage}
+\vspace{0.4em}
+
+\noindent All four figures above are \demonstrated: measured directly from the checked-in test
+suite, configuration, and benchmark reports (see \S16 and Appendix B for full methodology).
+
+\begin{calloutbox}
+\textbf{The ask.} We're seeking a shadow-mode pilot partnership with one emergency department,
+plus access to a clinical/ED advisory contact and a regulatory consultant, to move
+PatientTriage.ai from a tested prototype toward a validated, deployable product. \proposedtag
+\end{calloutbox}
+
+\subsection*{Roadmap in one line}
+From today's working prototype (Phase 0), PatientTriage.ai moves to a read-only shadow-mode
+pilot (Phase 1), then assisted, clinician-approved recommendations (Phase 2), then a scaled,
+embedded deployment across multiple sites (Phase 3), detailed in \S17. \proposedtag
+
+\subsection*{About this proposal}
+This proposal is written by Team Etinimtsal (IIT Madras) for the Accenture Innovation
+Challenge 2026, Problem Track 2. The strongest evidence we can offer at this stage is the
+prototype itself: a two-tier ranking architecture, five permission-enforced role dashboards, a
+tamper-evident audit chain, a working clinician-override loop, and a fail-safe limited-mode
+path, all built to a tested software standard (\S16). What we don't yet have --- clinical
+validation, named user research, a priced commercial model, and a completed regulatory
+assessment --- is stated plainly throughout, not implied away.

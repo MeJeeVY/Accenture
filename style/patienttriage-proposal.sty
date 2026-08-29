@@ -1,0 +1,225 @@
+% =============================================================================
+% patienttriage-proposal.sty
+%
+% Design system for the PatientTriage.ai Detailed Business Proposal
+% (Accenture Innovation Challenge 2026, Problem Track 2).
+%
+% Institutional/research report style: one serif text family, a restrained
+% navy/charcoal/grey palette with muted accent colors, thin rules instead of
+% filled banners, and plain evidence-status tags instead of pill badges.
+% Colors, typography, headers/footers, headings, and reusable components
+% (callouts, evidence tags, key-figure tiles, table/figure styling,
+% professional lists, a timeline, and a SWOT quadrant) are defined once here
+% so every chapter shares the same restrained visual language.
+%
+% Usage in main.tex:  \usepackage{style/patienttriage-proposal}
+% =============================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/patienttriage-proposal}[2026/08/29 PatientTriage.ai proposal template]
+
+% ---- Layout ------------------------------------------------------------------
+\RequirePackage[a4paper, margin=25mm, headheight=16pt, headsep=12pt, footskip=24pt]{geometry}
+\RequirePackage{parskip}
+\RequirePackage{ragged2e}
+\RequirePackage{etoolbox}
+\RequirePackage{setspace}
+\setstretch{1.12}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+% ---- Fonts / encoding ---------------------------------------------------------
+% One primary family throughout — TeX Gyre Termes, a Times-family serif —
+% for a typeset, researcher-report register rather than a sans "dashboard" look.
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{textcomp}
+\RequirePackage{tgtermes}
+\RequirePackage{microtype}
+
+% ---- Color palette (restrained, clinical/institutional) ----------------------
+% ~85-90% of the document stays neutral (white/charcoal/grey); navy is the one
+% primary accent, muted green a secondary accent, and muted amber/red are used
+% only where color carries information (evidence status, risk severity).
+\RequirePackage[table]{xcolor}
+\definecolor{ptNavy}{RGB}{25,55,90}      % primary — deep institutional navy
+\definecolor{ptBlue}{RGB}{46,90,133}     % secondary navy-blue — rules, links
+\definecolor{ptCyan}{RGB}{111,143,166}   % muted slate — rarely used, info tint
+\definecolor{ptTeal}{RGB}{45,110,90}     % secondary — muted clinical green
+\definecolor{ptGreen}{RGB}{60,122,78}    % low-severity green
+\definecolor{ptAmber}{RGB}{156,122,41}   % muted amber — to-validate / medium risk
+\definecolor{ptOrange}{RGB}{138,90,46}   % muted terracotta — rarely used
+\definecolor{ptRed}{RGB}{161,52,52}      % muted brick red — high risk / caution
+\definecolor{ptMuted}{RGB}{85,96,107}    % secondary text — charcoal-grey
+\definecolor{ptText}{RGB}{40,40,40}      % primary body-text color — charcoal
+\definecolor{ptSurface}{RGB}{235,238,241} % neutral light grey — fills, shading
+\definecolor{ptRule}{RGB}{200,206,212}   % neutral rule / border grey
+\AtBeginDocument{\color{ptText}}
+
+% ---- Placeholder convention ---------------------------------------------------
+% Wrap any "fill this in later" text so it is unmistakable from real content.
+\newcommand{\placeholder}[1]{\textcolor{ptMuted}{\itshape #1}}
+
+% Clean, restrained placeholder block for an image/figure not yet supplied.
+% \imageplaceholder{short description of what belongs here}
+\newcommand{\imageplaceholder}[1]{%
+  \begin{center}
+  \fbox{\parbox{0.92\linewidth}{\centering\vspace{0.6em}
+  {\color{ptMuted}\itshape [Image placeholder]}\\[0.3em]
+  {\small\color{ptMuted}Suggested figure: #1}
+  \vspace{0.6em}}}
+  \end{center}%
+}
+
+% ---- Section / heading styling -------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\section}
+  {\fontsize{14.5}{17}\selectfont\bfseries\color{ptNavy}}
+  {\thesection}{0.6em}
+  {}
+  [{\color{ptRule}\titlerule[0.6pt]}]
+\titleformat{\subsection}
+  {\fontsize{12}{14}\selectfont\bfseries\color{ptNavy}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\fontsize{11}{13}\selectfont\bfseries\color{ptMuted}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{20pt}{9pt}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% Restrained "Part" divider — a thin navy rule and a typeset uppercase label.
+% No filled banner or background block; the emphasis comes from type size and
+% whitespace only.
+\newcommand{\proposalpart}[1]{%
+  \vspace{24pt}%
+  {\noindent\color{ptNavy}\rule{\linewidth}{0.8pt}}\\[0.4em]
+  {\noindent\fontsize{16}{19}\selectfont\bfseries\color{ptNavy}\MakeUppercase{#1}}\\[12pt]
+}
+
+% ---- Headers and footers -------------------------------------------------------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{{\color{ptRule}\hrule height\headrulewidth\vspace{1pt}}}
+\newcommand{\ptheadfootfont}{\fontsize{8.5}{10.5}\selectfont}
+\fancyhead[L]{\ptheadfootfont\color{ptMuted}PatientTriage.ai \textbar\ Detailed Business Proposal}
+\fancyhead[R]{\ptheadfootfont\color{ptMuted}\nouppercase{\rightmark}}
+\fancyfoot[L]{\ptheadfootfont\color{ptMuted}Synthetic-data prototype --- not clinically validated}
+\fancyfoot[R]{\ptheadfootfont\color{ptMuted}\thepage}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+% ---- Tables ---------------------------------------------------------------------
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{xltabular}       % tabularx-style X/Y columns that can break across pages
+\RequirePackage{array}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.5pt}
+\setlength{\cmidrulewidth}{0.5pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}    % ragged-right flowing column
+\newcommand{\ptheaderrow}{\rowcolor{ptSurface}}        % subtle grey shading, not a filled banner
+\newcommand{\ptheadtext}[1]{\textcolor{ptNavy}{\bfseries #1}}
+% Table body text set in a slightly smaller size than body copy, per report convention.
+\newcommand{\pttablefont}{\fontsize{9.8}{12}\selectfont}
+\AtBeginEnvironment{tabularx}{\pttablefont}
+\AtBeginEnvironment{xltabular}{\pttablefont}
+\AtBeginEnvironment{longtable}{\pttablefont}
+\AtBeginEnvironment{tabular}{\pttablefont}
+
+% ---- Figures and captions --------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\DeclareCaptionFont{ptcaption}{\fontsize{9.8}{12}\selectfont}
+\captionsetup{
+  labelfont={bf,color=ptNavy}, textfont={color=ptMuted},
+  font=ptcaption, margin=12pt, skip=6pt
+}
+% Thin neutral frame for screenshots / diagrams so they read as documentary
+% evidence rather than decoration.
+\RequirePackage[most]{tcolorbox}
+\newtcolorbox{ptfigureframe}{
+  colback=white, colframe=ptRule, boxrule=0.5pt, arc=0pt,
+  boxsep=3pt, left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+% ---- Evidence-status tags and risk/severity labels ------------------------------
+% Plain, bracketed, bold text set in the palette's accent colors — no pill
+% badges or filled backgrounds. Color here carries information (which of the
+% three evidence categories, or which risk level), not decoration.
+\RequirePackage{xspace}
+\newcommand{\demonstrated}{\textbf{\textcolor{ptTeal}{[Demonstrated]}}\xspace}
+\newcommand{\proposedtag}{\textbf{\textcolor{ptBlue}{[Proposed]}}\xspace}
+\newcommand{\tovalidate}{\textbf{\textcolor{ptAmber}{[To Validate]}}\xspace}
+\newcommand{\severitylow}{\textbf{\textcolor{ptGreen}{Low}}\xspace}
+\newcommand{\severitymedium}{\textbf{\textcolor{ptAmber}{Medium}}\xspace}
+\newcommand{\severityhigh}{\textbf{\textcolor{ptRed}{High}}\xspace}
+
+% ---- Callout boxes ------------------------------------------------------------
+% A thin colored rule on the left edge only, white ground, square corners —
+% a restrained margin note rather than a filled card.
+\newtcolorbox{calloutbox}[1][]{
+  enhanced, colback=white, colframe=white, boxrule=0pt, arc=0pt,
+  borderline west={2.2pt}{0pt}{ptNavy},
+  left=11pt, right=8pt, top=6pt, bottom=6pt, #1
+}
+\newtcolorbox{infobox}[1][]{
+  enhanced, colback=white, colframe=white, boxrule=0pt, arc=0pt,
+  borderline west={2.2pt}{0pt}{ptMuted},
+  left=11pt, right=8pt, top=6pt, bottom=6pt, #1
+}
+\newtcolorbox{safetybox}[1][]{
+  enhanced, colback=ptSurface, colframe=white, boxrule=0pt, arc=0pt,
+  borderline west={2.2pt}{0pt}{ptRed},
+  left=11pt, right=8pt, top=6pt, bottom=6pt, #1
+}
+
+% ---- Key-figure tiles --------------------------------------------------------
+% \statbox{big number}{short label} — a ruled data tile (thin rules above and
+% below), not a filled color card.
+\newcommand{\statbox}[2]{%
+  \begin{minipage}[t]{\linewidth}
+    \centering
+    {\color{ptRule}\rule{0.92\linewidth}{0.6pt}}\\[4pt]
+    {\color{ptNavy}\bfseries\large #1}\\[2pt]
+    {\color{ptMuted}\small #2}\\[4pt]
+    {\color{ptRule}\rule{0.92\linewidth}{0.6pt}}
+  \end{minipage}%
+}
+
+% ---- Professional lists -----------------------------------------------------------
+\RequirePackage{enumitem}
+\RequirePackage{pifont}
+\setlist{topsep=4pt, itemsep=3pt, parsep=0pt}
+\newlist{ptlist}{itemize}{1}
+\setlist[ptlist]{label=\textcolor{ptNavy}{\textbullet}, leftmargin=1.3em}
+\newlist{ptcheck}{itemize}{1}
+\setlist[ptcheck]{label=\textcolor{ptTeal}{\ding{51}}, leftmargin=1.4em}
+\newlist{ptenum}{enumerate}{1}
+\setlist[ptenum]{label=\textcolor{ptNavy}{\bfseries\arabic*.}, leftmargin=1.6em}
+
+% ---- SWOT quadrant --------------------------------------------------------------
+% \begin{swotquadrant}{accent color}{Title} ... \end{swotquadrant}
+% Thin neutral border throughout; the accent color labels the quadrant title
+% and the rule beneath it only — quadrants are differentiated by that label,
+% not by a filled background.
+\newtcolorbox{swotquadrant}[2]{
+  enhanced, colback=white, colframe=ptRule, boxrule=0.5pt, arc=0pt,
+  coltitle=#1, fonttitle=\bfseries, title={#2},
+  colbacktitle=white, titlerule=0.5pt,
+  left=9pt, right=9pt, top=5pt, bottom=6pt
+}
+
+% ---- Timeline / roadmap (TikZ) ---------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{positioning, calc}
+
+% ---- Hyperlink styling (colors only — package loaded last, in main.tex) ----------
+\newcommand{\ptsetuphyperref}{%
+  \hypersetup{colorlinks=true, linkcolor=ptBlue, citecolor=ptBlue, urlcolor=ptBlue}%
+}
+
+\endinput

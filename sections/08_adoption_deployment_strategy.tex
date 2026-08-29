@@ -1,0 +1,49 @@
+% =============================================================================
+% Section: Adoption and Deployment Strategy
+% Reader question this section must answer: "How would we roll this out without disrupting care?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Adoption and Deployment Strategy}
+
+An emergency department can't just pause to adopt new software. The proposed rollout is
+staged so PatientTriage.ai earns trust before it's allowed to influence care, and so a
+hospital can stop or roll back at any stage without having disrupted its existing triage
+process. \proposedtag
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[ptRule, line width=2pt] (0,0) -- (11.5,0);
+  \foreach \x/\name/\note in {0/{Shadow mode}/{runs alongside existing triage;\\recommendations logged, not acted on}, 4/{Assisted mode}/{clinicians see recommendations\\and may accept or override}, 8/{Embedded mode}/{workflow-integrated,\\multi-site}, 11.5/{Ongoing}/{trust review \&\\change control}} {
+    \filldraw[ptBlue] (\x,0) circle (4pt);
+    \node[above=8pt, align=center, font=\bfseries\small\color{ptNavy}] at (\x,0) {\name};
+    \node[below=8pt, align=center, font=\scriptsize\color{ptMuted}, text width=2.6cm] at (\x,0) {\note};
+  }
+\end{tikzpicture}
+\end{center}
+\noindent This is the organizational, change-management view of the rollout; \S17 covers the
+matching product and delivery milestones for the same phases. The two are cross-referenced
+rather than repeated.
+
+\begin{ptenum}
+  \item \textbf{Shadow mode.} PatientTriage.ai runs alongside the department's existing triage
+  process. Its recommendations are computed and logged but never shown to staff as an action
+  item. The goal is to build an evidence base comparing its output against actual clinical
+  decisions before touching the workflow at all.
+  \item \textbf{Assisted mode.} Recommendations become visible to nurses and doctors, who can
+  accept or override them (\S6, \S7). Training focuses on reading the confidence and
+  missing-information indicators, and on when and how to use the override.
+  \item \textbf{Embedded mode.} The tool becomes part of the standard shift workflow across
+  the pilot site, with the override and audit loop as the main safety and trust mechanism.
+  Expansion to other sites happens only after the pilot site's shadow and assisted phases are
+  formally reviewed.
+\end{ptenum}
+
+\begin{infobox}
+\textbf{Who owns change management.} A pilot needs a named clinical champion (typically the ED
+director or a delegate) and a nursing lead for shift-level training. PatientTriage.ai's own
+audit trail and confidence indicators are built to make override behavior reviewable by that
+team, closing the loop between what clinicians actually do and what the algorithm recommended.
+\demonstrated\ for the audit and confidence mechanisms; \proposedtag\ for the staffed
+change-management role itself.
+\end{infobox}

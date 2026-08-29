@@ -1,0 +1,48 @@
+% =============================================================================
+% Section: Target Users, Customers, and Stakeholders
+% Reader question this section must answer: "Who is this actually for?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{Target Users, Customers, and Stakeholders}
+
+Adoption depends on getting three different audiences right, and mixing them up is a common
+way a clinical tool fails to land: the people who \textbf{use} it daily, the people who
+\textbf{buy} it, and the people who have to sign off before it's allowed in the building at
+all.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Category} & \ptheadtext{Who} & \ptheadtext{What they need from the product} \\
+\midrule
+\textbf{Users} & Nurses, doctors, pharmacy staff, blood bank staff (the five role dashboards,
+\S7) & A tool that fits the shift, surfaces exceptions instead of raw data, and never
+overrides their judgment without a visible, overridable reason \\
+\textbf{Buyers} & ED director, Chief Medical Information Officer (CMIO), digital-transformation
+/ innovation lead, procurement & Evidence the tool is safe by design, evidence it can run at
+department scale, and a deployment path that does not disrupt care during rollout \\
+\textbf{Influencers} & Clinical safety officer, IT security / privacy officer,
+compliance / regulatory affairs & A defensible safety architecture (\S6), role-scoped access
+enforcement (\S7), an auditable trail (\S18), and an honest regulatory posture (Appendix D) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The administration role in the current prototype (\S7) is deliberately buyer-adjacent: it sees
+de-identified capacity and evaluation data, not clinical detail, and it lines up most
+naturally with the CMIO / innovation-lead persona above. That's a design choice, not a
+coincidence. \demonstrated
+
+\begin{calloutbox}
+Every business-case section that follows keeps this distinction explicit. \S10 argues why each
+stakeholder above, user and buyer alike, would care; \S12 addresses who pays and how, which is
+a buyer question, not a user question. The two audiences are never lumped together as a single
+``customer.''
+\end{calloutbox}
+
+\begin{infobox}
+No named persona research or hospital stakeholder interviews back this section. It's a design
+inference drawn from the prototype's own role model and permission matrix, offered as a
+working hypothesis about who this product is for, not as validated user research. \tovalidate
+\end{infobox}

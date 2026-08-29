@@ -1,0 +1,53 @@
+% =============================================================================
+% Appendix: Benchmark Methodology
+% Reader question this appendix must answer: "How were the performance numbers produced?"
+% Blueprint: see ../../planning/00_framework_review.md (Section 3, appendix table)
+% =============================================================================
+
+\section*{Appendix B --- Benchmark Methodology}
+\addcontentsline{toc}{section}{Appendix B --- Benchmark Methodology}
+\markright{Appendix B --- Benchmark Methodology}
+
+Full methodology behind the scalability figures cited in \S13. \demonstrated
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Parameter} & \ptheadtext{Value} \\
+\midrule
+Patient counts tested & 20, 60, 180 \\
+Repetitions per size & 12 \\
+Timing method & \texttt{perf\_counter\_ns} (in-process, high-resolution timer) \\
+What is measured & The ranking computation only (safety floor + CDM ordering) \\
+Environment & Local, in-process execution --- not a deployed API or multi-user environment \\
+Source & \texttt{evaluation/scalability.py}; results in \texttt{reports/scalability\_benchmark.json} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Explicit exclusions}
+\begin{ptlist}
+  \item Network transport time (no HTTP round-trip is included)
+  \item Database / persistence read-write time
+  \item Authentication and authorization overhead
+  \item Concurrent multi-user load (the benchmark runs single-threaded, one ranking pass at a
+  time)
+  \item Production observability overhead (logging, metrics emission)
+\end{ptlist}
+
+\begin{infobox}
+Because of the exclusions above, these figures should be read as evidence that the
+\emph{ranking algorithm itself} isn't the limiting factor for scale, not as a claim about
+end-to-end API or system latency in production. A production-representative benchmark, with
+network, persistence, auth, and concurrent load included, hasn't been run yet. \tovalidate
+\end{infobox}
+
+\subsection*{Comparative evaluation methodology (six-policy baseline)}
+Referenced in \S11 and \S15. The evaluation harness (\texttt{evaluation/baselines.py}) computes
+identical metrics for six ordering policies on the same synthetic scenario data: first-come
+first-served, acuity priority, shortest-job-first-like, waiting-time priority, acuity+waiting
+combined, and PatientTriage.ai. The headline metric is \textbf{safety-weighted delay}: each
+patient's additional wait beyond their expected review time, weighted by
+$(6 - \text{acuity level})^2$ so that delay to a higher-acuity patient counts for
+substantially more --- a defined, code-level metric, not a marketing term, and only as
+credible as the synthetic scenario it is computed on.

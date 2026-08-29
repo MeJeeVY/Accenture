@@ -1,0 +1,78 @@
+% =============================================================================
+% Section: The Living Queue: The Score Does Not Move, The Queue Does
+% Reader question this section must answer: "What actually makes this different?"
+% Blueprint: see ../planning/00_framework_review.md (Section 3, table row for this chapter)
+% =============================================================================
+
+\section{The Living Queue: The Score Does Not Move, The Queue Does}
+
+PatientTriage.ai computes two distinct scores for every patient, and mixing them up is the
+easiest way to misunderstand the system. The \textbf{urgency score} is a fixed, inspectable
+linear combination of seven clinical features (physiological risk, symptom risk, pain, waiting
+time, deterioration signal, uncertainty, and vulnerability), and it sets the patient's
+\textbf{acuity band}. That band is also the patient's \textbf{safety floor}: a hard, rule-based
+ceiling on how long they may safely wait, checked \emph{before} any context-aware ranking
+runs, and never something the ranking step can override. \demonstrated
+
+Within that band, a second score, the \textbf{context-dependent utility (CDM)}, decides the
+patient's exact position. What makes it different is that a patient's utility depends not only
+on their own features but on the features of \emph{every other patient currently waiting}:
+$U_i(S) = \beta^\top x_i + \mathrm{mean}_{j \neq i}(x_i^\top W x_j)$. The patient's own term,
+$\beta^\top x_i$, stays stable from one moment to the next. The context term doesn't: a new
+arrival, a discharge, or another patient's deterioration changes everyone's utility, even for
+patients whose own condition hasn't changed at all. \demonstrated That's the literal mechanism
+behind the tagline: \emph{the score doesn't move (a patient's own urgency term stays put), but
+the queue does, because the context around them keeps changing.}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  band/.style={draw=ptRule, thick, minimum height=0.9cm, text width=2.6cm, align=center, font=\small\bfseries\color{white}},
+  pfont/.style={font=\scriptsize\color{ptNavy}}
+]
+  % Panel A: fixed safety floor bands — a single monochrome navy scale (darker
+  % = more urgent), not a rainbow of hues, since the ordering itself is the
+  % information the color is meant to carry.
+  \node[band, fill=ptNavy, anchor=west] (b1) at (0,3.6) {Level 1 --- 0 min};
+  \node[band, fill=ptNavy!78, anchor=west] (b2) at (0,2.6) {Level 2 --- 10 min};
+  \node[band, fill=ptNavy!56, anchor=west] (b3) at (0,1.6) {Level 3 --- 30 min};
+  \node[band, fill=ptNavy!32, anchor=west, font=\small\bfseries\color{ptNavy}] (b4) at (0,0.6) {Level 4 --- 60 min};
+  \node[band, fill=ptNavy!16, anchor=west, font=\small\bfseries\color{ptNavy}] (b5) at (0,-0.4) {Level 5 --- 120 min};
+  \node[above=2pt of b1, anchor=south west, font=\small\bfseries\color{ptNavy}] {A. Safety floor --- fixed, evaluated first};
+  \node[below=6pt of b5, anchor=north west, pfont, text width=6.2cm] {Maximum safe wait per acuity level (halved under 3$\times$ surge). No ranking step can move a patient below their level's floor.};
+
+  % Panel B: within-band reordering
+  \begin{scope}[xshift=8.2cm]
+    \node[draw=ptRule, thick, minimum width=4.4cm, minimum height=2.4cm, anchor=north west, fill=ptSurface] (box) at (0,3.6) {};
+    \node[above=2pt of box.north west, anchor=south west, font=\small\bfseries\color{ptNavy}] {B. CDM ordering within a band --- moves with the room};
+    \node[circle, draw=ptNavy, fill=ptNavy!12, minimum size=0.55cm, font=\scriptsize] (p1) at (0.9,2.9) {P1};
+    \node[circle, draw=ptNavy, fill=ptNavy!12, minimum size=0.55cm, font=\scriptsize] (p2) at (0.9,2.1) {P2};
+    \node[circle, draw=ptNavy, fill=ptNavy!12, minimum size=0.55cm, font=\scriptsize] (p3) at (0.9,1.3) {P3};
+    \node[right=1.4cm of p1, font=\scriptsize\color{ptMuted}] {position 1};
+    \node[right=1.4cm of p2, font=\scriptsize\color{ptMuted}] {position 2};
+    \node[right=1.4cm of p3, font=\scriptsize\color{ptMuted}] {position 3};
+    \node[below=4pt of box.south west, anchor=north west, font=\scriptsize\bfseries\color{ptTeal}] {New arrival P4 $\rightarrow$ context term for P1--P3 recomputed};
+    \node[circle, draw=ptTeal, fill=ptTeal!15, minimum size=0.55cm, font=\scriptsize, below=26pt of box.south west, anchor=north west, xshift=0.9cm] (p4) {P2};
+    \node[right=1.4cm of p4, font=\scriptsize\color{ptMuted}] {re-ranked to position 1 --- own features unchanged};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{The living-queue mechanism: (A) a fixed safety floor sets the maximum safe wait per
+acuity level and is evaluated before ranking; (B) within a band, the CDM's context term
+re-ranks patients as the room changes, illustrated here with P2 moving to position 1 after a
+new arrival, without any change to P2's own clinical features. Conceptual illustration of the
+mechanism implemented in \texttt{models/cdm.py} and \texttt{services/ranking.py}; not a
+product screenshot.}
+\end{figure}
+
+Two supporting mechanisms round out the picture. \textbf{Waiting time} is one of the seven CDM
+features, so it feeds ranking directly. Separately, an independent monitoring process compares
+elapsed wait against the per-acuity maximum and flags a patient as due for reassessment once
+that threshold is reached. These are two distinct mechanisms, not one, so a patient can be
+flagged even if the ranking model itself hasn't moved them. \textbf{Hysteresis} works
+similarly: the ranking service remembers each patient's last-good position, so the queue
+doesn't visibly thrash on marginal score changes. Reordering happens when the context
+materially changes, not on every recomputation. \demonstrated Every ranking pass, override,
+and status change is written to the tamper-evident audit chain described in \S6.
+\demonstrated

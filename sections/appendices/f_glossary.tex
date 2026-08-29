@@ -1,0 +1,35 @@
+% =============================================================================
+% Appendix: Glossary of Terms
+% Reader question this appendix must answer: "What do the technical and clinical terms in this document mean?"
+% Blueprint: see ../../planning/00_framework_review.md (Section 3, appendix table)
+% =============================================================================
+
+\section*{Appendix F --- Glossary of Terms}
+\addcontentsline{toc}{section}{Appendix F --- Glossary of Terms}
+\markright{Appendix F --- Glossary of Terms}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Term} & \ptheadtext{Meaning in this document} \\
+\midrule
+Acuity (level / band) & A patient's clinical urgency classification, produced by the urgency
+model; sets the safety floor (\S5) \\
+Safety floor & A hard, rule-based ceiling on how long a patient may safely wait for their
+acuity level; evaluated before any ranking and never overridden by it (\S5, \S6) \\
+CDM & Context-dependent (utility) model --- the component that reorders patients within their
+acuity band based on every other currently-waiting patient's features (\S5) \\
+Confidence score & A data-quality heuristic (High / Medium / Low) reflecting how much
+information is missing or stale for a patient --- not a calibrated clinical risk probability
+(\S6) \\
+RBAC & Role-based access control --- the server-enforced permission matrix restricting each of
+the five roles to only the data and actions relevant to them (\S7) \\
+Hysteresis & The ranking service's use of each patient's last-good position to avoid visibly
+thrashing the queue on marginal score changes (\S5) \\
+Safety-weighted delay & An evaluation metric weighting a patient's additional wait by
+$(6-\text{acuity level})^2$, so delay to a higher-acuity patient counts more (Appendix B) \\
+Shadow mode & A deployment stage where the system runs and logs recommendations without
+showing or acting on them (\S9) \\
+\bottomrule
+\end{tabularx}
+\end{center}

@@ -1,0 +1,189 @@
+% =============================================================================
+% TEMPLATE & COMPONENT REFERENCE — DESIGN REVIEW ONLY
+%
+% This file previews every reusable component defined in
+% style/patienttriage-proposal.sty using generic placeholder content.
+% Nothing on this page is proposal content. Delete this \input line in
+% main.tex (and this file) once the visual design is approved and real
+% chapters begin.
+% =============================================================================
+
+\section*{Template \& Component Reference}
+\addcontentsline{toc}{section}{Template \& Component Reference (Design Review Only)}
+\markright{Template \& Component Reference}
+
+\begin{safetybox}
+\textbf{Internal note.} This section exists only so every reusable component can
+be inspected on one page before real chapters are written. It contains no
+proposal content — every label below is a generic placeholder. Remove this
+section before the final submission.
+\end{safetybox}
+
+% -----------------------------------------------------------------------------
+\subsection*{Headings}
+This is what \texttt{\textbackslash subsection*} looks like, at body-text size,
+immediately below a full \texttt{\textbackslash section}.
+
+\subsubsection*{A sub-subsection heading}
+Reserved for a third level of detail inside a subsection, styled smaller and in
+muted color so it never competes with the section/subsection hierarchy above it.
+
+% -----------------------------------------------------------------------------
+\subsection*{Callout boxes}
+
+\begin{calloutbox}
+\textbf{Callout box.} General-purpose box for an ask, a headline evidence
+statement, or a cost/assumption note. Placeholder text: \placeholder{[callout
+content goes here]}.
+\end{calloutbox}
+
+\begin{infobox}
+\textbf{Info box.} Neutral supporting detail that isn't a warning or a
+headline claim. Placeholder text: \placeholder{[supporting note goes here]}.
+\end{infobox}
+
+\begin{safetybox}
+\textbf{Safety / caution box.} Used sparingly — e.g. the prototype's
+validation status statement. Placeholder text: \placeholder{[caution text
+goes here]}.
+\end{safetybox}
+
+% -----------------------------------------------------------------------------
+\subsection*{Evidence-status and severity pills}
+Every benefit claim in the proposal is tagged with one of these three; risk and
+likelihood/impact ratings reuse the same pill shape in different colors.
+
+\begin{center}
+\demonstrated \quad \proposedtag \quad \tovalidate \quad
+\severitylow \quad \severitymedium \quad \severityhigh
+\end{center}
+
+% -----------------------------------------------------------------------------
+\subsection*{Key-stat tiles}
+A row of headline numbers — for evidence summaries, benchmark highlights, or
+cost ranges.
+
+\noindent
+\begin{minipage}[t]{0.235\linewidth}\statbox{123}{Sample metric}\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\statbox{45.6\%}{Sample percentage}\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\statbox{N}{Sample count}\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\statbox{X--Y}{Sample range}\end{minipage}
+
+% -----------------------------------------------------------------------------
+\subsection*{Tables}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Column A} & \ptheadtext{Column B} & \ptheadtext{Column C} \\
+\midrule
+Sample row 1 & Placeholder value & Placeholder value \\
+Sample row 2 & Placeholder value & Placeholder value \\
+Sample row 3 & Placeholder value & Placeholder value \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% -----------------------------------------------------------------------------
+\subsection*{Figures and captions}
+
+\begin{figure}[H]
+\centering
+\begin{ptfigureframe}
+\centering
+\vspace{2.2cm}
+{\color{ptMuted}\itshape [Diagram / screenshot placeholder]}
+\vspace{2.2cm}
+\end{ptfigureframe}
+\caption{Placeholder caption describing what this figure will show once it is added.}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection*{Professional lists}
+
+\begin{minipage}[t]{0.32\linewidth}
+\textbf{\small Bulleted}
+\begin{ptlist}
+  \item Sample list item
+  \item Sample list item
+  \item Sample list item
+\end{ptlist}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\textbf{\small Checklist}
+\begin{ptcheck}
+  \item Sample checked item
+  \item Sample checked item
+  \item Sample checked item
+\end{ptcheck}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\textbf{\small Numbered}
+\begin{ptenum}
+  \item Sample numbered item
+  \item Sample numbered item
+  \item Sample numbered item
+\end{ptenum}
+\end{minipage}
+
+% -----------------------------------------------------------------------------
+\subsection*{Timeline / roadmap}
+A fixed, hand-editable block rather than a generic macro — add a phase by
+copying one \texttt{\textbackslash filldraw}/\texttt{\textbackslash node} triplet and
+adjusting its x-coordinate.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[ptRule, line width=2pt] (0,0) -- (12,0);
+  \foreach \x/\name in {0/{Phase 0}, 4/{Phase 1}, 8/{Phase 2}, 12/{Phase 3}} {
+    \filldraw[ptBlue] (\x,0) circle (4pt);
+    \node[above=8pt, align=center, font=\bfseries\small\color{ptNavy}] at (\x,0) {\name};
+    \node[below=8pt, align=center, font=\scriptsize\color{ptMuted}] at (\x,0) {\itshape [milestone]};
+  }
+\end{tikzpicture}
+\end{center}
+
+% -----------------------------------------------------------------------------
+\subsection*{SWOT matrix}
+
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=8pt, raster row skip=8pt]
+\begin{swotquadrant}{ptTeal}{Strengths}
+\begin{ptlist}
+  \item Sample strength
+  \item Sample strength
+\end{ptlist}
+\end{swotquadrant}
+\begin{swotquadrant}{ptAmber}{Weaknesses}
+\begin{ptlist}
+  \item Sample weakness
+  \item Sample weakness
+\end{ptlist}
+\end{swotquadrant}
+\begin{swotquadrant}{ptBlue}{Opportunities}
+\begin{ptlist}
+  \item Sample opportunity
+  \item Sample opportunity
+\end{ptlist}
+\end{swotquadrant}
+\begin{swotquadrant}{ptRed}{Threats}
+\begin{ptlist}
+  \item Sample threat
+  \item Sample threat
+\end{ptlist}
+\end{swotquadrant}
+\end{tcbraster}
+
+% -----------------------------------------------------------------------------
+\subsection*{Risk matrix}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Y c c Y@{}}
+\toprule
+\ptheaderrow \ptheadtext{Risk} & \ptheadtext{Likelihood} & \ptheadtext{Impact} & \ptheadtext{Mitigation} \\
+\midrule
+Sample risk description & \severitymedium & \severityhigh & Sample mitigation text \\
+Sample risk description & \severitylow & \severitymedium & Sample mitigation text \\
+Sample risk description & \severityhigh & \severityhigh & Sample mitigation text \\
+\bottomrule
+\end{tabularx}
+\end{center}
